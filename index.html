@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sanskar Coaching Center • LMS (Frontend Only)</title>
+  <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+  <div class="app">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- Inline SVG cap icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3L1 8l11 5 9-4.09V17h2V8L12 3Z" fill="white"/>
+            <path d="M7 12.3V16c0 1.657 2.91 3 5 3s5-1.343 5-3v-3.7L12 15 7 12.3Z" fill="white" opacity=".7"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:16px">Sanskar Coaching Center</div>
+          <div class="sub">LMS • Frontend Only</div>
+        </div>
+        <span class="chip">Beta</span>
+      </div>
+
+      <div class="searchbar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="globalSearch" placeholder="Search courses, lessons, announcements…" />
+        <button class="icon-btn" id="btnClear">Clear</button>
+      </div>
+      <button class="icon-btn" id="btnLogin">Login</button>
+      <button class="icon-btn" id="btnTheme">Theme</button>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="side-section">Navigation</div>
+        <nav class="nav" id="nav">
+          <a data-page="dashboard" class="active">🏠 Dashboard</a>
+          <a data-page="catalog">📚 Courses</a>
+          <a data-page="learning">▶️ My Learning</a>
+          <a data-page="assignments">📝 Assignments</a>
+          <a data-page="announcements">📣 Announcements</a>
+          <a data-page="schedule">🗓️ Schedule</a>
+          <a data-page="profile">🙍‍♂️ Profile</a>
+          <a data-page="admin">🛠️ Admin (demo)</a>
+        </nav>
+        <div class="side-section">Quick Links</div>
+        <nav class="nav">
+          <a id="quick-resume">⏩ Resume Last Lesson</a>
+          <a id="quick-quiz">🧠 Take a Quiz</a>
+          <a id="quick-clear">🧹 Reset Demo Data</a>
+        </nav>
+      </aside>
+
+      <!-- Content -->
+      <main class="content">
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+          <div class="grid cols-3">
+            <div class="card">
+              <div class="sub">Active Courses</div>
+              <div class="kpi" id="kpiCourses">0</div>
+              <div class="progress" aria-label="Overall Progress"><span id="progAll" style="width:0%"></span></div>
+            </div>
+            <div class="card">
+              <div class="sub">Assignments Due</div>
+              <div class="kpi" id="kpiDue">0</div>
+              <div class="flex between"><span class="sub">Next due</span><span id="nextDue" class="badge">—</span></div>
+            </div>
+            <div class="card">
+              <div class="sub">Quiz Score (Last)</div>
+              <div class="kpi" id="kpiQuiz">—</div>
+              <div class="sub">Improve with practice 💪</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:18px">Quick Start</h3>
+          <div class="grid cols-3">
+            <div class="card">
+              <div class="flex between"><strong>Frontend Crash Course</strong><span class="tag">Web</span></div>
+              <p class="sub">HTML • CSS • JS – beginner to pro</p>
+              <button class="btn small" data-enroll="c1">Enroll</button>
+            </div>
+            <div class="card">
+              <div class="flex between"><strong>DSA with Java (Basics)</strong><span class="tag">Programming</span></div>
+              <p class="sub">Arrays • Stack • Queue • Recursion</p>
+              <button class="btn small" data-enroll="c2">Enroll</button>
+            </div>
+            <div class="card">
+              <div class="flex between"><strong>Aptitude & Reasoning</strong><span class="tag">Placement</span></div>
+              <p class="sub">Quant • Logic • Verbal practice sets</p>
+              <button class="btn small" data-enroll="c3">Enroll</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Catalog -->
+        <section class="page" id="catalog">
+          <div class="flex between" style="margin-bottom:10px">
+            <h3>Course Catalog</h3>
+            <div class="flex" style="gap:8px">
+              <select id="filterCategory" class="pill-input">
+                <option value="all">All</option>
+                <option>Web</option>
+                <option>Programming</option>
+                <option>Placement</option>
+              </select>
+              <select id="sortBy" class="pill-input">
+                <option value="popular">Most Popular</option>
+                <option value="new">Newest</option>
+                <option value="az">A → Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid cols-3" id="catalogGrid"></div>
+        </section>
+
+        <!-- Learning Viewer -->
+        <section class="page" id="learning">
+          <div class="viewer">
+            <div class="playlist" id="playlist"></div>
+            <div class="stage" id="stage">
+              <div class="empty">Select a lesson from the left playlist to start learning.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Assignments -->
+        <section class="page" id="assignments">
+          <div class="flex between"><h3>Assignments</h3><button class="btn ghost small" id="btnAddAssignment">+ New</button></div>
+          <table id="tblAssignments">
+            <thead><tr><th>Title</th><th>Course</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- Announcements -->
+        <section class="page" id="announcements">
+          <h3>Announcements</h3>
+          <div id="news" class="grid cols-2"></div>
+        </section>
+
+        <!-- Schedule -->
+        <section class="page" id="schedule">
+          <div class="flex between"><h3>Weekly Schedule</h3><div class="sub">(Demo)</div></div>
+          <div class="grid cols-2" id="cal"></div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="profile">
+          <h3>Profile</h3>
+          <div class="grid cols-2">
+            <div class="card">
+              <div class="flex between"><strong>Student Info</strong><button class="btn ghost small" id="btnEditProfile">Edit</button></div>
+              <table>
+                <tr><td>Name</td><td id="p_name">Guest</td></tr>
+                <tr><td>Email</td><td id="p_email">guest@example.com</td></tr>
+                <tr><td>Center</td><td>Sanskar Coaching Center</td></tr>
+              </table>
+            </div>
+            <div class="card">
+              <strong>Badges</strong>
+              <div class="flex" style="flex-wrap: wrap; gap:8px; margin-top:10px" id="badges"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Admin (Demo Only) -->
+        <section class="page" id="admin">
+          <div class="notice">Admin panel is demo-only on frontend. Use it to add a course locally (saved in localStorage).</div>
+          <div class="grid cols-2" style="margin-top:12px">
+            <div class="card">
+              <strong>Add Course</strong>
+              <div class="grid" style="margin-top:10px">
+                <input class="pill-input" id="ac_title" placeholder="Course title"/>
+                <input class="pill-input" id="ac_category" placeholder="Category (Web/Programming/Placement)"/>
+                <textarea class="pill-input" id="ac_desc" placeholder="Short description"></textarea>
+                <button class="btn" id="ac_save">Save Course</button>
+              </div>
+            </div>
+            <div class="card">
+              <strong>Data Export</strong>
+              <p class="sub">Copy your local demo data (courses, progress, assignments) as JSON.</p>
+              <button class="btn ghost" id="btnExport">Export JSON</button>
+              <pre id="exportBox" style="white-space:pre-wrap; background:rgba(0,0,0,.3); padding:10px; border-radius:10px; margin-top:10px; max-height:220px; overflow:auto"></pre>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile quick bar -->
+    <div class="mobilebar">
+      <button class="btn small" data-jump="dashboard">Home</button>
+      <button class="btn small" data-jump="catalog">Courses</button>
+      <button class="btn small" data-jump="learning">Learn</button>
+      <button class="btn small" data-jump="profile">Profile</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <dialog id="loginModal">
+    <div class="modal">
+      <div class="flex between"><h3>Login</h3><button class="icon-btn" onclick="loginModal.close()">✖</button></div>
+      <div class="grid" style="margin-top:10px">
+        <input class="pill-input" id="lg_name" placeholder="Your name"/>
+        <input class="pill-input" id="lg_email" placeholder="Email"/>
+        <button class="btn" id="lg_go">Continue</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Quiz Modal -->
+  <dialog id="quizModal">
+    <div class="modal">
+      <div class="flex between"><h3>Quick Quiz</h3><button class="icon-btn" onclick="quizModal.close()">✖</button></div>
+      <div id="quizBox" style="margin-top:10px"></div>
+      <div class="flex between" style="margin-top:12px">
+        <button class="btn ghost" onclick="quizModal.close()">Close</button>
+        <button class="btn" id="quizSubmit">Submit</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Assignment Modal -->
+  <dialog id="addAssignModal">
+    <div class="modal">
+      <div class="flex between"><h3>New Assignment</h3><button class="icon-btn" onclick="addAssignModal.close()">✖</button></div>
+      <div class="grid" style="margin-top:10px">
+        <input class="pill-input" id="as_title" placeholder="Title"/>
+        <input class="pill-input" id="as_course" placeholder="Course code (e.g., c1)"/>
+        <input type="date" class="pill-input" id="as_due"/>
+        <button class="btn" id="as_save">Save</button>
+      </div>
+    </div>
+  </dialog>
+
+<div class="developer-credit">
+  <p>Website Designed & Developed By <strong>Rohit Kumar</strong></p>
+  <p><i class="fas fa-phone-alt"></i><a href="+91 82945 70597 ">+91 82945 70597 </a> 
+     <i class="fas fa-envelope"></i> <a href="mailto:rohitprajapati829457@gmail.com">rohitprajapati829457@gmail.com</a>
+  </p>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
